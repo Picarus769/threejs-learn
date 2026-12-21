@@ -1,0 +1,1465 @@
+@font-face {
+  font-family: Inter;
+  src: url(@fontsource-variable/inter/files/inter-latin-wght-normal.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* 这里集中定义全局颜色和间距。var(--primary) 会引用主色，调整主题时可从这里开始。 */
+:root {
+  font:
+    14px/1.5 Inter,
+    'Microsoft YaHei UI',
+    'PingFang SC',
+    system-ui,
+    sans-serif;
+  color: #151e32;
+  background: #f4f6fa;
+  --primary: #255cf4;
+  --line: #e4e8f0;
+  --muted: #738096;
+  --gap: 18px;
+  --pad: 21px;
+  --header: 68px;
+  font-synthesis: weight;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+a,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  outline-offset: 3px;
+  outline-color: #7597ff;
+}
+button,
+a {
+  transition:
+    color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s,
+    border 0.15s;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: white;
+  border: 1px solid #dfe4ed;
+  border-radius: 8px;
+  height: 37px;
+  padding: 0 14px;
+  color: #364259;
+  font-size: 13px;
+  font-weight: 500;
+}
+button:hover:not(:disabled),
+button.active {
+  color: var(--primary);
+  border-color: #bdd0ff;
+  background: #f6f9ff;
+}
+button:disabled,
+fieldset:disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button.bare {
+  height: auto;
+  min-height: 24px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button.primary {
+  color: white;
+  background: var(--primary);
+  border-color: transparent;
+  box-shadow: 0 2px 3px #1240ad13;
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) {
+  color: white;
+  background: #114cde;
+}
+button svg,
+h2 svg,
+a svg,
+.metric svg:not(.mini-plot) {
+  flex-shrink: 0;
+  stroke-width: 1.9;
+}
+button.stop {
+  background: #fff3f3;
+  border-color: #ffc8c8;
+  color: #e33436;
+  height: 31px;
+  font-size: 12px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  gap: 5px;
+}
+button.stop:hover:not(:disabled) {
+  background: #e4373b;
+  color: white;
+  border-color: #e4373b;
+}
+fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 21px;
+  font-weight: 680;
+  letter-spacing: -0.45px;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 650;
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+h2 svg {
+  width: 19px;
+  height: 19px;
+  color: var(--primary);
+  stroke-width: 2.1;
+}
+p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.row,
+.card-title,
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.subtle,
+.helper {
+  color: var(--muted);
+  font-size: 12px;
+}
+input:not([type='range'], [type='checkbox']),
+select {
+  min-width: 0;
+  height: 36px;
+  border-radius: 7px;
+  background: white;
+  border: 1px solid #dae0ec;
+  padding: 0 10px;
+  font-size: 13px;
+}
+select {
+  cursor: pointer;
+}
+input::placeholder {
+  color: #8b96a9;
+}
+input[type='checkbox'] {
+  accent-color: var(--primary);
+}
+header,
+.brand,
+nav,
+nav a,
+.connection,
+.connection span {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: var(--header);
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding: 0 2vw;
+  justify-content: space-between;
+  gap: 24px;
+}
+.brand {
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+}
+.brand img {
+  width: 34px;
+  margin-right: 8px;
+}
+.brand span {
+  font-size: 16px;
+  letter-spacing: 0.4px;
+  padding-left: 16px;
+  margin-left: 16px;
+  border-left: 1px solid #d6ddeb;
+  line-height: 1.15;
+  font-weight: 650;
+}
+nav {
+  height: 100%;
+  gap: clamp(15px, 2.6vw, 55px);
+}
+nav a {
+  height: 100%;
+  position: relative;
+  gap: 8px;
+  color: #526078;
+  font-size: 14px;
+  font-weight: 520;
+  padding: 0 4px;
+}
+nav a:hover,
+nav a.current {
+  color: var(--primary);
+}
+nav a.current {
+  font-weight: 650;
+}
+nav a.current:after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  background: var(--primary);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-radius: 4px 4px 0 0;
+}
+nav i {
+  background: #f3494d;
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+}
+.connection {
+  gap: 17px;
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.connection > span {
+  gap: 7px;
+}
+.connected,
+.green {
+  color: #05885d;
+}
+.connection i,
+.status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 100%;
+  background: currentColor;
+}
+.connected i,
+.green i {
+  background: #0ab77d;
+}
+.connected i {
+  box-shadow: 0 0 0 4px #e7f9f1;
+}
+.connected + .latency svg {
+  color: #10aa76;
+  stroke-width: 2.7;
+}
+.latency {
+  color: #60708a;
+}
+.offline {
+  color: #de3a36;
+}
+.connection button.bare {
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  color: #56637a;
+}
+/* 桌面端用网格分两列。左侧 minmax(0, 1fr) 允许画布缩小，右侧用 clamp 限制控制栏宽度。 */
+.work {
+  padding: var(--gap);
+  height: calc(100dvh - var(--header));
+  min-height: 720px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(342px, 25.3vw, 418px);
+  gap: var(--gap);
+}
+/* 每列内部再用纵向弹性布局。左列把指标卡之外的剩余高度交给三维视口。 */
+.left,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+.left {
+  min-height: 0;
+}
+.card {
+  background: white;
+  border: 1px solid #e1e6ef;
+  border-radius: 15px;
+  box-shadow:
+    0 2px 5px #253a6905,
+    0 1px 2px #253a6903;
+}
+/* 相对定位建立参照系，工具栏和坐标轴都相对视口定位。隐藏溢出让画布服从圆角。 */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-height: 300px;
+  isolation: isolate;
+  background: #edf2f8;
+  border-color: #dce2ec;
+}
+/* 固定定位配合 inset: 0 覆盖浏览器可视区域，退出时移除该类即可恢复网格布局。 */
+.viewport.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  border-radius: 0;
+}
+/* 绝对定位让画布填满容器，实际绘制分辨率由 viewer.ts 中的 resize 设置。 */
+.canvas,
+.canvas canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: grab;
+}
+.canvas canvas:active {
+  cursor: grabbing;
+}
+.no-gl,
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 75vh;
+  color: var(--muted);
+}
+.v-head {
+  position: absolute;
+  left: 24px;
+  top: 21px;
+  pointer-events: none;
+}
+.v-title,
+.caption,
+.toolbar,
+.tools,
+.status,
+.mouse,
+.timeline {
+  display: flex;
+  align-items: center;
+}
+.v-title {
+  gap: 13px;
+}
+.status {
+  display: inline-flex;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 18px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: #daf6e9;
+}
+.status i {
+  width: 6px;
+  height: 6px;
+}
+.status.amber {
+  background: #fff0d9;
+  color: #ad6100;
+}
+.status.red {
+  background: #ffe7e9;
+  color: #cd3236;
+}
+.status.gray {
+  background: #e0e6ec;
+  color: #516076;
+}
+.status.blue {
+  background: #e5edff;
+  color: #255cf4;
+}
+.caption {
+  font-size: 12px;
+  color: #61718a;
+  letter-spacing: 0.35px;
+  margin-top: 4px;
+  font-weight: 500;
+  gap: 10px;
+}
+.caption em {
+  height: 10px;
+  width: 1px;
+  background: #bac4d2;
+}
+.toolbar {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  gap: 10px;
+}
+.view-btn,
+.tools,
+.history,
+.popover,
+.timeline {
+  border-radius: 9px;
+  box-shadow:
+    0 2px 5px #213a660a,
+    0 1px 2px #213a6609;
+  background: #ffffffed;
+  border: 1px solid #dfe6ee;
+}
+.tools {
+  padding: 0 2px;
+}
+.tools button {
+  border: 0;
+  width: 38px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+}
+.tools svg {
+  width: 17px;
+  height: 17px;
+}
+.view-btn {
+  height: 38px;
+  font-size: 12px;
+  padding: 0 12px;
+  gap: 8px;
+}
+.popover {
+  position: absolute;
+  right: 56px;
+  top: 46px;
+  padding: 5px;
+  z-index: 2;
+  background: white;
+}
+.popover.views {
+  left: 0;
+  right: auto;
+}
+.popover button,
+.popover label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  width: 124px;
+  height: 34px;
+  font-size: 13px;
+  border: 0;
+}
+.popover svg {
+  color: var(--primary);
+}
+.popover label:hover {
+  background: #f6f8fc;
+}
+/* 坐标轴只用于提示方向。关闭指针事件后，在它上方拖动也可以操作下面的相机。 */
+.axes {
+  width: 68px;
+  position: absolute;
+  bottom: 18px;
+  left: 20px;
+  pointer-events: none;
+}
+.mouse {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  color: #677790;
+  font-size: 11px;
+  gap: 7px;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 16px;
+  padding: 5px 11px;
+  background: #f7faffb5;
+}
+.mouse i {
+  width: 3px;
+  height: 3px;
+  background: #9faabc;
+  border-radius: 2px;
+}
+.history {
+  position: absolute;
+  bottom: 19px;
+  right: 20px;
+  font-size: 12px;
+  height: 34px;
+}
+.overlay-stop {
+  position: absolute;
+  bottom: 19px;
+  right: 148px;
+}
+.timeline {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  gap: 12px;
+  font-size: 12px;
+  width: min(76%, 660px);
+}
+.timeline input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--primary);
+}
+.metrics {
+  height: clamp(106px, 13.6vh, 148px);
+  display: flex;
+  align-items: center;
+  padding: 18px 0;
+}
+/* 一张指标卡由数值和迷你曲线组成。min-width: 0 允许弹性子项在窄屏中收缩。 */
+.metric {
+  padding: 0 clamp(17px, 1.8vw, 38px);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.metric + .metric {
+  border-left: 1px solid var(--line);
+}
+.metric-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #586782;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 520;
+}
+.metric-key svg {
+  color: var(--tone);
+  stroke-width: 2.2 !important;
+}
+.metric-val {
+  font-size: clamp(24px, 2vw, 33px);
+  font-weight: 660;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin-top: 9px;
+  white-space: nowrap;
+}
+.metric-val small {
+  font-size: 13px;
+  font-weight: 460;
+  letter-spacing: 0;
+  color: #738098;
+  margin-left: 7px;
+}
+.mini-plot {
+  width: 48%;
+  min-width: 0;
+  height: 52px;
+  align-self: end;
+}
+.side > section {
+  padding: var(--pad);
+  min-width: 0;
+}
+.control fieldset {
+  display: grid;
+  gap: clamp(14px, 2.2vh, 24px);
+  margin-top: 17px;
+}
+.switch {
+  background: #f1f4f9;
+  display: flex;
+  padding: 4px;
+  border-radius: 9px;
+}
+.switch button {
+  border: 0;
+  height: 32px;
+  color: #626f86;
+  font-size: 13px;
+  border-radius: 6px;
+  flex: 1;
+  background: transparent;
+}
+.switch button.selected {
+  color: var(--primary);
+  background: #fff;
+  box-shadow: 0 1px 4px #172f621c;
+  font-weight: 630;
+}
+.job-link {
+  font-weight: 600;
+  color: #202a42;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block !important;
+  max-width: 70%;
+  text-align: left;
+  font-size: 14px;
+}
+.fraction {
+  color: #738099;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.fraction b {
+  color: var(--primary);
+  font-weight: 650;
+  font-size: 14px;
+}
+.progress {
+  height: 6px;
+  border-radius: 8px;
+  background: #ecf0f6;
+  overflow: hidden;
+  margin: 10px 0;
+}
+.progress > div {
+  height: 100%;
+  border-radius: 8px;
+  background: var(--primary);
+  min-width: 2px;
+  transition: width 0.2s;
+}
+.phase {
+  color: #7c889d;
+  font-size: 12px;
+}
+.rate {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 15px;
+  color: #46526a;
+  white-space: nowrap;
+}
+/* React 把倍率换算成 --fill 百分比。渐变的两个色标共用同一位置，形成清晰的进度分界。 */
+.rate input {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 32px;
+  flex: 1;
+  cursor: pointer;
+  height: 5px;
+  border-radius: 8px;
+  margin: 0;
+  background: linear-gradient(90deg, var(--primary) var(--fill), #e7ebf3 var(--fill));
+}
+.rate input::-webkit-slider-thumb {
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #204fb445;
+  border: 3px solid var(--primary);
+}
+.rate b {
+  color: var(--primary);
+  background: #eef4ff;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 12px;
+  min-width: 52px;
+  text-align: center;
+}
+.button-row,
+.pose-row {
+  display: flex;
+  gap: 10px;
+}
+.button-row button {
+  flex: 1;
+  height: 39px;
+  font-size: 14px;
+}
+.button-row.auto .primary {
+  flex: 1.86;
+}
+.pose-row > * {
+  min-width: 0;
+}
+.pose-row select,
+.pose-row input {
+  flex: 1;
+}
+.pose-row .square {
+  width: 35px;
+}
+.monitor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+.joint-list {
+  display: flex;
+  flex: 1;
+  justify-content: space-evenly;
+  flex-direction: column;
+  gap: 4px;
+  padding: 3px 0;
+}
+.joint {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #58657b;
+  font-size: 12px;
+  min-height: 28px;
+  white-space: nowrap;
+}
+.joint-id {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #415170;
+  background: #f1f4f9;
+  border-radius: 5px;
+  min-width: 29px;
+  height: 23px;
+  font-weight: 650;
+}
+.joint strong {
+  font-size: 13px;
+  color: #1e2b41;
+  min-width: 55px;
+  text-align: right;
+  font-weight: 590;
+}
+/* 关节角条的三个子元素分别承担零点刻度、角度区间和当前位置，百分比来自 Monitor。 */
+.track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  background: #e7ebf2;
+  border-radius: 5px;
+  margin: 0 3px;
+}
+.track i,
+.track b,
+.track div {
+  position: absolute;
+}
+.track div {
+  background: #7499ff;
+  height: 100%;
+}
+.track i {
+  height: 10px;
+  top: -3px;
+  width: 1px;
+  background: #b4bfd0;
+}
+/* left 定位的是圆点左边缘，向左平移自身宽度的一半后才是圆心对齐读数。 */
+.track b {
+  width: 9px;
+  height: 9px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  background: var(--primary);
+  box-shadow: 0 0 0 2px white;
+}
+.tcp {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.tcp .row b {
+  font-size: 13px;
+  font-weight: 580;
+}
+.tcp .row b span {
+  font-size: 11px;
+  color: #77859a;
+  margin-left: 5px;
+  font-weight: 500;
+}
+.coords {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 10px;
+}
+.coords div {
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 580;
+  flex: 1;
+  text-align: center;
+  line-height: 32px;
+  background: #f5f7fa;
+  border-radius: 6px;
+}
+.coords b {
+  margin-right: 7px;
+  color: #e34d50;
+}
+.coords div:nth-child(2) b {
+  color: #089e70;
+}
+.coords div:nth-child(3) b {
+  color: #2861ed;
+}
+.jog {
+  flex: 1;
+  justify-content: center;
+  display: flex;
+  gap: 9px;
+}
+.jog button {
+  padding: 0;
+  height: 26px;
+  width: 33px;
+}
+.compact button {
+  height: 27px;
+}
+.monitor select {
+  height: 29px;
+  font-size: 12px;
+}
+.fault,
+.replay-note {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  margin-top: 16px;
+  background: #f2f6ff;
+  border-radius: 10px;
+}
+.fault {
+  background: #fff1f2;
+  color: #d83434;
+}
+.page {
+  max-width: 1450px;
+  padding: 26px 2.8vw 50px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+}
+.page-head h1 {
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+.page-head p {
+  font-size: 14px;
+}
+.pane {
+  padding: 24px 26px;
+  min-width: 0;
+}
+.pane h2 em,
+.guide-line em {
+  background: #eef3ff;
+  border-radius: 6px;
+  padding: 2px 7px;
+  color: var(--primary);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 580;
+}
+.split,
+.charts {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.35fr 1fr;
+}
+.charts {
+  grid-template-columns: 1fr 1fr;
+}
+.job-name {
+  margin-top: 32px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.job-name b {
+  font-size: 17px;
+}
+.job .progress {
+  height: 9px;
+  margin: 16px 0 10px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.job .actions {
+  margin-top: 32px;
+}
+.new-job {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.new-job h2,
+.new-job button {
+  grid-column: span 2;
+}
+.new-job label {
+  display: grid;
+  gap: 10px;
+  color: #4a566e;
+  font-size: 13px;
+  min-width: 0;
+}
+.table-scroll {
+  overflow: auto;
+  margin-top: 18px;
+}
+table {
+  width: 100%;
+  font-size: 13px;
+  color: #45516b;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  font-weight: 530;
+  color: #65718b;
+  background: #f6f8fc;
+}
+th,
+td {
+  padding: 12px 16px;
+}
+td {
+  border-bottom: 1px solid #edf0f5;
+}
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+tr:hover {
+  background: #fafcff;
+}
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  color: #8591a6;
+  font-size: 13px;
+}
+.chart {
+  display: flex;
+  flex-direction: column;
+}
+.chart-body {
+  display: flex;
+  gap: 16px;
+  flex: 1;
+  min-height: 158px;
+  margin-top: 24px;
+}
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+.plot {
+  flex: 1;
+  width: 0;
+}
+button.bare.probe,
+button.bare.probe:hover:not(:disabled) {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  height: auto;
+  align-items: stretch;
+  background: none;
+  cursor: crosshair;
+}
+/* 三张图使用同一横向比例。指示线忽略鼠标事件，避免干扰下方图表的悬停与点击。 */
+.cross {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed #97a7c0;
+  pointer-events: none;
+}
+.cross i {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid white;
+  transform: translate(-55%, -50%);
+}
+.cross time {
+  position: absolute;
+  bottom: 0;
+  padding: 3px 7px;
+  font-size: 11px;
+  background: #24324b;
+  color: white;
+  border-radius: 5px;
+}
+.time-scale,
+.scale {
+  color: #788597;
+  font-size: 11px;
+}
+.time-scale {
+  margin: 7px 0 0 30px;
+}
+.temps .row {
+  margin-bottom: 16px;
+}
+.temps button.bare {
+  display: flex;
+  width: 100%;
+  gap: 15px;
+  padding: 2px 10px;
+  font-size: 12px;
+}
+.temps button .progress {
+  flex: 1;
+}
+.temps strong {
+  min-width: 62px;
+}
+.pane p {
+  margin-top: 8px;
+}
+.injections,
+.filters,
+.filters label,
+.guide-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.injections {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.injections h2 svg {
+  color: #e98a20;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.filters h2 {
+  margin-right: auto;
+}
+.filters label {
+  position: relative;
+}
+.filters label svg {
+  position: absolute;
+  left: 11px;
+  color: var(--muted);
+}
+.filters label input {
+  padding-left: 35px;
+}
+/* 固定遮罩覆盖页面，网格居中放置指南。内容过长时由内层文章独立滚动。 */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #111d3759;
+  z-index: 30;
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+}
+.modal article {
+  max-width: 485px;
+  width: 92vw;
+  max-height: 88vh;
+  overflow: auto;
+}
+.guide-line {
+  align-items: start;
+  margin: 16px 0;
+}
+.guide-line p {
+  margin: 3px 0;
+}
+.modal .primary {
+  width: 100%;
+  margin-top: 18px;
+}
+.notice,
+.banner {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 35px;
+  transform: translateX(-50%);
+  background: #1d2a41;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px #0b1d4829;
+  text-align: center;
+}
+.banner {
+  bottom: auto;
+  top: 9px;
+  background: #c93932;
+}
+/* 高度有限的桌面屏幕优先缩小留白，给模型和六轴读数留出空间。 */
+@media (max-height: 840px) and (min-width: 961px) {
+  :root {
+    --header: 61px;
+    --pad: 17px;
+    --gap: 14px;
+  }
+  .work {
+    min-height: 662px;
+  }
+  .monitor {
+    gap: 8px;
+  }
+  .joint-list {
+    gap: 2px;
+  }
+  .control fieldset {
+    margin-top: 12px;
+    gap: 14px;
+  }
+  .tcp {
+    padding-top: 11px;
+  }
+  .coords {
+    margin-top: 8px;
+  }
+  .joint {
+    min-height: 26px;
+  }
+  .metric-val {
+    margin-top: 6px;
+  }
+  .metrics {
+    height: 100px;
+  }
+}
+@media (max-width: 1180px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .brand span {
+    display: none;
+  }
+  .side > section {
+    padding: 16px;
+  }
+  .toolbar {
+    right: 14px;
+    top: 15px;
+    gap: 6px;
+  }
+  .v-head {
+    left: 17px;
+    top: 15px;
+  }
+  .v-title h1 {
+    font-size: 18px;
+  }
+  .v-title {
+    gap: 7px;
+  }
+  .metric {
+    gap: 5px;
+    padding: 0 14px;
+  }
+  .connection {
+    gap: 12px;
+  }
+  .joint {
+    gap: 8px;
+  }
+  .new-job {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .new-job label {
+    gap: 4px;
+  }
+}
+/* 平板宽度下让视口独占一行，两块控制卡移到下方并排展示。 */
+@media (max-width: 960px) {
+  :root {
+    --gap: 13px;
+    --header: 60px;
+  }
+  .work {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .viewport {
+    min-height: clamp(460px, 63vw, 665px);
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .connection > button.bare span,
+  .latency,
+  .connection > .latency {
+    display: none;
+  }
+  nav {
+    gap: 14px;
+  }
+  nav a {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .metrics {
+    height: 98px;
+  }
+  .monitor {
+    gap: 7px;
+  }
+  .pane {
+    padding: 18px;
+  }
+  .chart-body {
+    min-height: 170px;
+  }
+}
+/* 手机布局改成单列，导航换行，主要交互按钮保持可见。 */
+@media (max-width: 760px) {
+  header {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 14px 16px 0;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand img {
+    width: 28px;
+    margin-right: 5px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 39px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav a {
+    font-size: 13px;
+    padding: 0 2px;
+  }
+  .work {
+    padding: 11px;
+  }
+  .connection {
+    margin-left: auto;
+  }
+  .side,
+  .charts,
+  .split {
+    display: flex;
+    flex-direction: column;
+  }
+  .v-title h1 {
+    font-size: 16px;
+  }
+  .v-head {
+    top: 14px;
+    left: 14px;
+  }
+  .status {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+  .caption {
+    font-size: 11px;
+  }
+  .view-btn span,
+  .mouse {
+    display: none;
+  }
+  .toolbar {
+    top: 12px;
+    right: 11px;
+  }
+  .tools button {
+    width: 32px;
+    height: 32px;
+  }
+  .view-btn {
+    height: 34px;
+    padding: 0 7px;
+    gap: 0;
+  }
+  .popover.views {
+    right: 50px;
+    left: auto;
+  }
+  .metric {
+    padding: 0 13px;
+  }
+  .metric-key {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .metric-val {
+    font-size: 22px;
+  }
+  .metric-val small {
+    font-size: 11px;
+    margin-left: 4px;
+  }
+  .joint {
+    min-height: 32px;
+    gap: 15px;
+  }
+  .axes {
+    width: 52px;
+    bottom: 10px;
+    left: 13px;
+  }
+  .timeline {
+    z-index: 3;
+    width: 96%;
+    bottom: 10px;
+    padding: 7px;
+    gap: 6px;
+  }
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+  .page-head h1 {
+    font-size: 21px;
+  }
+  .page-head p {
+    font-size: 12px;
+  }
+  .filters h2 {
+    width: 100%;
+  }
+  .filters label {
+    max-width: 55%;
+  }
+  .notice,
+  .banner {
+    width: 88%;
+  }
+}
+/* 最窄布局隐藏迷你曲线，完整历史仍可在数据监测页面查看。 */
+@media (max-width: 560px) {
+  nav a svg,
+  .mini-plot {
+    display: none;
+  }
+  .viewport {
+    min-height: 390px;
+  }
+  .v-title {
+    display: block;
+  }
+  .v-title .status {
+    margin-top: 8px;
+  }
+  .caption {
+    display: none;
+  }
+  .metric {
+    justify-content: center;
+    padding: 0 4px;
+  }
+  .metrics {
+    height: 88px;
+  }
+  .history {
+    bottom: 15px;
+    right: 14px;
+  }
+  .tools button {
+    width: 29px;
+  }
+  .tools svg {
+    width: 15px;
+  }
+  .new-job {
+    display: flex;
+    flex-direction: column;
+  }
+  .actions button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .connection {
+    gap: 9px;
+  }
+  .connection button.bare {
+    padding-left: 10px;
+  }
+  .page .pane {
+    padding: 15px;
+  }
+  .temps button.bare {
+    gap: 8px;
+  }
+}
